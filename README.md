@@ -1,22 +1,15 @@
-# Pre‑Test Result · Static Page
+# site_pro
 
-Статическая страница для GitHub Pages. Демонстрационный макет без реальных платежей.
+Polished static site ready for GitHub Pages.
 
-## Настройка через параметры URL
-Примеры:
+## URL parameters
+Example:
 ```
-https://username.github.io/repo/?name=Геннадий%20Корягин&assessor=Григорьев&amount=8745&pay=https://example.com/pay
+https://username.github.io/repo/?name=Gennady%20Koryagin&assessor=Grigoriev&q_total=7&errors=3&summary=Testing%20completed.%20Result:%20satisfactory.&payout=120000&pay_amount=8745&pay=https://example.com/pay
 ```
 
-Параметры:
-- `name` — имя пользователя, показ в приветствии.
-- `assessor` — имя проверяющего/метки (например, «Григорьев»).
-- `amount` — сумма к оплате в рублях.
-- `pay` — ссылка на провайдера оплаты (пока заглушка `#`).
-
-## Файлы
-- `index.html` — разметка и логика.
-- `style.css` — стили.
-
-## Важно
-Добавьте прозрачные условия, контакты и политику возврата. Не используйте страницу для обмана. Никаких обещаний дохода.
+Files:
+- `index.html` — semantic layout, SEO meta, favicon.
+- `styles.css` — refined design, responsive grid, hover, focus.
+- `script.js` — URL parameter handling.
+- `assets/koks.svg`, `assets/favicon.svg`.

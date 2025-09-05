@@ -1,69 +1,106 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Результаты претестирования</title>
+  <title>Pre‑Assessment · Summary</title>
+  <meta name="description" content="Pre‑assessment summary with score, errors, and next steps.">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="card">
-    <header class="hdr">
-      <h1>Результаты претестирования</h1>
-      <div class="tag">Demo · Static · No real payments</div>
-    </header>
+  <div class="bg"></div>
 
-    <section class="blk">
-      <p id="salute">Здравствуйте, <strong id="user">Геннадий Корягин</strong>.</p>
-      <p>Ваши ответы оценены как <strong>«удовлетворительно»</strong>. Для завершения процесса требуется внести сервисный платёж.</p>
-      <div class="amount">
-        К оплате: <span id="amount">8 745</span> <span class="ccy">₽</span>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="logo" src="assets/koks.svg" alt="KOKC">
+        <div class="brand-meta">
+          <strong>KOKC</strong>
+          <span class="muted">Pre‑assessment</span>
+        </div>
       </div>
-      <div class="meta">
-        Идентификатор прохождения: <strong id="case">тестирование · Григорьев</strong>
-      </div>
-    </section>
+      <nav aria-label="breadcrumbs" class="breadcrumbs">
+        <ol>
+          <li><span>Home</span></li>
+          <li aria-current="page"><span>Summary</span></li>
+        </ol>
+      </nav>
+    </div>
+  </header>
 
-    <section class="blk pay">
-      <a id="paylink" class="btn" href="#" rel="nofollow noopener">Оплатить</a>
-      <p class="note">Ссылка на оплату — заглушка. Замените URL на ваш платежный провайдер. Не собирайте конфиденциальные данные на этой странице.</p>
-    </section>
+  <main id="main" class="container" role="main">
+    <div class="grid">
+      <section class="card hero" aria-labelledby="title">
+        <div class="hero-body">
+          <h1 id="title">Pre‑assessment result</h1>
+          <p id="summary" class="lead">Testing completed. Result: satisfactory.</p>
+          <div class="badges">
+            <span class="badge">Reference: <strong id="case">assessment · Grigoriev</strong></span>
+            <span class="badge">Participant: <strong id="user">Participant</strong></span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num" id="q_total">7</div>
+            <div class="stat-label">questions</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num error" id="errors">3</div>
+            <div class="stat-label">errors</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="score">57%</div>
+            <div class="stat-label">score</div>
+          </div>
+        </div>
+      </section>
 
-    <section class="blk info">
-      <details>
-        <summary>Детали оценки</summary>
-        <ul>
-          <li>Точность ответов: средняя</li>
-          <li>Соблюдение инструкций: частичное</li>
-          <li>Рекомендация: пройти короткую донастройку</li>
+      <section class="card amounts" aria-labelledby="amounts-title">
+        <h2 id="amounts-title">Amounts</h2>
+        <div class="amount-rows">
+          <div class="row">
+            <div class="row-label">Settlement amount</div>
+            <div class="row-value"><span id="payout">0</span> <span class="ccy">RUB</span></div>
+          </div>
+          <div class="row">
+            <div class="row-label">Service fee to proceed</div>
+            <div class="row-value accent"><span id="pay_amount">8,745</span> <span class="ccy">RUB</span></div>
+          </div>
+        </div>
+        <div class="actions">
+          <a id="paylink" class="btn primary" href="#" rel="nofollow noopener">Continue</a>
+          <a class="btn ghost" href="#details">Details</a>
+        </div>
+      </section>
+
+      <section id="details" class="card details" aria-labelledby="details-title">
+        <h2 id="details-title">Details</h2>
+        <ul class="detail-list" id="detailList">
+          <li>Accuracy: medium</li>
+          <li>Instruction compliance: partial</li>
+          <li>Suggested next step: short calibration</li>
         </ul>
-      </details>
-      <details>
-        <summary>Условия</summary>
-        <p>Это демонстрационная страница. Добавьте прозрачные условия, политику возврата и контакты поддержки перед использованием.</p>
-      </details>
-    </section>
-
-    <footer class="ftr">
-      <div>© <span id="year"></span> Претестирование</div>
-      <div class="muted">Без навязчивых требований. Никаких обещаний дохода.</div>
-    </footer>
+        <div class="callout info">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
+          <p class="callout-text">Values on this page are controlled by URL parameters. See README for examples.</p>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <script>
-    // Simple query parser
-    const qs = new URLSearchParams(location.search);
-    const user = qs.get('name') || 'Геннадий Корягин';
-    const assessor = qs.get('assessor') || 'Григорьев';
-    const amount = qs.get('amount') || '8745';
-    const pay = qs.get('pay') || '#'; // replace with provider URL
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="muted">© <span id="year"></span> KOKC</div>
+      <div class="muted">All rights reserved</div>
+    </div>
+  </footer>
 
-    document.getElementById('user').textContent = user;
-    document.getElementById('case').textContent = `тестирование · ${assessor}`;
-    document.getElementById('amount').textContent = Number(amount).toLocaleString('ru-RU');
-    document.getElementById('paylink').href = pay;
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

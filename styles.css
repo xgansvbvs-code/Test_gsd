@@ -1,0 +1,91 @@
+/* Pro, restrained UI */
+:root{
+  --bg:#0b0f14;
+  --fg:#e9eef5;
+  --muted:#a4b1c3;
+  --panel:rgba(18,24,35,.78);
+  --stroke:rgba(255,255,255,.10);
+  --ring:#4c8bf5;
+  --accent1:#00d4ff;
+  --accent2:#9b5cff;
+  --accent3:#ff00ee;
+  --accent:#7b5cff;
+  --ok:#22d17d;
+  --bad:#ff6b6b;
+}
+
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f7f9ff;
+    --fg:#0b0f14;
+    --muted:#58677a;
+    --panel:#ffffff;
+    --stroke:rgba(0,0,0,.08);
+  }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Arial,sans-serif}
+
+.bg{position:fixed;inset:0;pointer-events:none;opacity:.35;filter:blur(30px);
+  background:
+    radial-gradient(1000px 600px at -10% -20%, var(--accent1), transparent 60%),
+    radial-gradient(800px 500px at 110% 10%, var(--accent3), transparent 55%);
+}
+
+.container{max-width:1000px;margin:0 auto;padding:20px}
+
+.site-header{position:sticky;top:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--stroke);background:color-mix(in oklab, var(--bg) 85%, transparent)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px}
+.brand-meta{display:flex;flex-direction:column;line-height:1}
+.brand-meta .muted{font-size:12px;color:var(--muted)}
+
+.breadcrumbs ol{list-style:none;display:flex;gap:8px;margin:0;padding:0;color:var(--muted);font-size:12px}
+.breadcrumbs li+li::before{content:"/";margin-right:8px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:880px){ .grid{grid-template-columns:2fr 1fr} .amounts{grid-column:2/3; grid-row:1/2} .details{grid-column:1/2; grid-row:2/3} }
+
+.card{border:1px solid var(--stroke);border-radius:16px;background:var(--panel);box-shadow:0 10px 32px rgba(0,0,0,.18)}
+.hero{display:flex;flex-direction:column;gap:14px;padding:18px}
+.hero-body{display:flex;flex-direction:column;gap:6px}
+.lead{opacity:.95}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;color:var(--muted);border:1px solid var(--stroke);padding:6px 10px;border-radius:999px;background:color-mix(in srgb, var(--panel), #fff 5%)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:12px;border:1px solid var(--stroke);border-radius:12px;background:linear-gradient(135deg, rgba(123,92,255,.14), rgba(0,0,0,.05))}
+.stat-num{font-size:24px;font-weight:800}
+.stat-num.error{color:var(--bad)}
+.stat-label{font-size:12px;color:var(--muted)}
+
+.amounts{padding:18px}
+.amount-rows{display:grid;gap:12px;margin:12px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--stroke);border-radius:12px;background:linear-gradient(135deg, rgba(0,212,255,.10), rgba(255,0,238,.08))}
+.row .accent{color:var(--accent);font-weight:800}
+.row .ccy{opacity:.9}
+
+.actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:800;border:1px solid var(--stroke)}
+.btn.primary{background:linear-gradient(135deg, var(--accent1), var(--accent));color:#0b0f14;border:0;box-shadow:0 8px 24px rgba(123,92,255,.35)}
+.btn.ghost{background:transparent;color:var(--fg)}
+
+.details{padding:18px}
+.detail-list{margin:8px 0 0 0;padding-left:18px}
+.callout{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--stroke);border-radius:12px;padding:10px;margin-top:12px}
+.callout.info{background:color-mix(in srgb, var(--panel), #7b5cff 8%);color:inherit}
+.callout-text{margin:0}
+
+.site-footer{border-top:1px solid var(--stroke);margin-top:24px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.muted{color:var(--muted)}
+
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:8px}
+
+@media (prefers-reduced-motion: no-preference){
+  .card{transition:transform .2s ease, box-shadow .2s ease}
+  .card:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(0,0,0,.22)}
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00d4ff"/>
+      <stop offset="1" stop-color="#9b5cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="#0b0f14"/>
+  <rect x="6" y="6" width="116" height="116" rx="20" fill="none" stroke="url(#g)" stroke-width="4"/>
+  <g fill="url(#g)" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="54" text-anchor="middle">
+    <text x="64" y="82">КОКС</text>
+  </g>
+</svg>

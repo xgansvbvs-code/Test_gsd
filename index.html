@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Результаты претестирования</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header class="hdr">
+      <h1>Результаты претестирования</h1>
+      <div class="tag">Demo · Static · No real payments</div>
+    </header>
+
+    <section class="blk">
+      <p id="salute">Здравствуйте, <strong id="user">Геннадий Корягин</strong>.</p>
+      <p>Ваши ответы оценены как <strong>«удовлетворительно»</strong>. Для завершения процесса требуется внести сервисный платёж.</p>
+      <div class="amount">
+        К оплате: <span id="amount">8 745</span> <span class="ccy">₽</span>
+      </div>
+      <div class="meta">
+        Идентификатор прохождения: <strong id="case">тестирование · Григорьев</strong>
+      </div>
+    </section>
+
+    <section class="blk pay">
+      <a id="paylink" class="btn" href="#" rel="nofollow noopener">Оплатить</a>
+      <p class="note">Ссылка на оплату — заглушка. Замените URL на ваш платежный провайдер. Не собирайте конфиденциальные данные на этой странице.</p>
+    </section>
+
+    <section class="blk info">
+      <details>
+        <summary>Детали оценки</summary>
+        <ul>
+          <li>Точность ответов: средняя</li>
+          <li>Соблюдение инструкций: частичное</li>
+          <li>Рекомендация: пройти короткую донастройку</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Условия</summary>
+        <p>Это демонстрационная страница. Добавьте прозрачные условия, политику возврата и контакты поддержки перед использованием.</p>
+      </details>
+    </section>
+
+    <footer class="ftr">
+      <div>© <span id="year"></span> Претестирование</div>
+      <div class="muted">Без навязчивых требований. Никаких обещаний дохода.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Simple query parser
+    const qs = new URLSearchParams(location.search);
+    const user = qs.get('name') || 'Геннадий Корягин';
+    const assessor = qs.get('assessor') || 'Григорьев';
+    const amount = qs.get('amount') || '8745';
+    const pay = qs.get('pay') || '#'; // replace with provider URL
+
+    document.getElementById('user').textContent = user;
+    document.getElementById('case').textContent = `тестирование · ${assessor}`;
+    document.getElementById('amount').textContent = Number(amount).toLocaleString('ru-RU');
+    document.getElementById('paylink').href = pay;
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
